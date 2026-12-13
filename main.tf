@@ -1,20 +1,21 @@
 /**
- * # Terraform AWS VPN module
+ * # Terraform AWS Proxy
  *
  * ## Introduction
- * This module help you provision an instance with VPN on AWS automatically.
+ * This project automatically provisions an AWS instance that comes preconfigured with Shadowsocks as a proxy application.
  *
  * ## Usage
- * Install [terraform](https://www.terraform.io/) at first.
- * And setup [credential file](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for AWS CLI.
+ * ### Prerequisites
+ * 1.Install [Terraform](https://www.terraform.io/).\
+ * 2.Configure a [credential file](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for the AWS CLI.
  *
- * StartUp
- * ```
+ * ### Start Up
+ * ```bash
  * terraform apply --auto-approve
  * ```
  *
- * ShutDown
- * ```
+ * ### Shut Down
+ * ```bash
  * terraform destroy --auto-approve
  * ```
  */
@@ -37,8 +38,8 @@ resource "aws_spot_instance_request" "this" {
   wait_for_fulfillment        = true
 
   user_data = templatefile("${path.module}/resources/bootstrap.sh.tpl", {
-    user     = var.use_ssh ? "ec2-user" : "ssm-user",
     port     = var.port,
+    cipher   = var.cipher,
     password = var.password,
   })
 }

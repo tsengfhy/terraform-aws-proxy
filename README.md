@@ -1,20 +1,21 @@
 <!-- BEGIN_TF_DOCS -->
-# Terraform AWS VPN module
+# Terraform AWS Proxy
 
 ## Introduction
-This module help you provision an instance with VPN on AWS automatically.
+This project automatically provisions an AWS instance that comes preconfigured with Shadowsocks as a proxy application.
 
 ## Usage
-Install [terraform](https://www.terraform.io/) at first.
-And setup [credential file](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for AWS CLI.
+### Prerequisites
+1.Install [Terraform](https://www.terraform.io/).\
+2.Configure a [credential file](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-files.html) for the AWS CLI.
 
-StartUp
-```
+### Start Up
+```bash
 terraform apply --auto-approve
 ```
 
-ShutDown
-```
+### Shut Down
+```bash
 terraform destroy --auto-approve
 ```
 
@@ -22,27 +23,29 @@ terraform destroy --auto-approve
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_password"></a> [password](#input\_password) | The VPN password | `string` | n/a | yes |
-| <a name="input_ami_parameter_name"></a> [ami\_parameter\_name](#input\_ami\_parameter\_name) | The parameter name for the instance AMI, use the latest kernel AMI as default | `string` | `"/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"` | no |
-| <a name="input_default_tags"></a> [default\_tags](#input\_default\_tags) | The default tags for the VPN | `map(string)` | `{}` | no |
-| <a name="input_domain"></a> [domain](#input\_domain) | The domain name | `string` | `null` | no |
-| <a name="input_instance_profile_name"></a> [instance\_profile\_name](#input\_instance\_profile\_name) | The instance profile name | `string` | `null` | no |
-| <a name="input_instance_type"></a> [instance\_type](#input\_instance\_type) | The instance type | `string` | `"t3.nano"` | no |
-| <a name="input_name"></a> [name](#input\_name) | The VPN name | `string` | `"vpn"` | no |
-| <a name="input_port"></a> [port](#input\_port) | The VPN port | `number` | `8388` | no |
-| <a name="input_region"></a> [region](#input\_region) | The region to provision the VPN, default is Tokyo | `string` | `"ap-northeast-1"` | no |
-| <a name="input_use_dns"></a> [use\_dns](#input\_use\_dns) | The flag to indicate if to create a hostname for the VPN | `bool` | `false` | no |
-| <a name="input_use_ssh"></a> [use\_ssh](#input\_use\_ssh) | The flag to indicate if to enable SSH | `bool` | `false` | no |
-| <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | The VPC to provision the VPN, use the default VPC if missing | `string` | `null` | no |
+| <a name="input_name"></a> [name](#input\_name) | Name of the application. Defaults to `proxy` if omitted. | `string` | `"proxy"` | no |
+| <a name="input_default_tags"></a> [default\_tags](#input\_default\_tags) | Default tags to apply to the application's resources. | `map(string)` | `{}` | no |
+| <a name="input_port"></a> [port](#input\_port) | Port on which the application listens. Defaults to `8080` if omitted. | `number` | `8080` | no |
+| <a name="input_cipher"></a> [cipher](#input\_cipher) | Encryption cipher used by the application. Defaults to `2022-blake3-aes-128-gcm` if omitted. | `string` | `"2022-blake3-aes-128-gcm"` | no |
+| <a name="input_password"></a> [password](#input\_password) | Password used by the application. | `string` | n/a | yes |
+| <a name="input_region"></a> [region](#input\_region) | The region in which to provision the application. Defaults to `ap-northeast-1` (Tokyo) if omitted. | `string` | `"ap-northeast-1"` | no |
+| <a name="input_vpc_id"></a> [vpc\_id](#input\_vpc\_id) | The VPC in which to provision the application. Defaults to the default VPC if omitted. | `string` | `null` | no |
+| <a name="input_ami_parameter_name"></a> [ami\_parameter\_name](#input\_ami\_parameter\_name) | Name of the SSM parameter that specifies the instance AMI. Defaults to the latest Amazon Linux kernel AMI if omitted. | `string` | `"/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"` | no |
+| <a name="input_instance_type"></a> [instance\_type](#input\_instance\_type) | Instance type to use for the instance. Defaults to `t3.micro` if omitted. | `string` | `"t3.micro"` | no |
+| <a name="input_instance_profile_name"></a> [instance\_profile\_name](#input\_instance\_profile\_name) | IAM Instance Profile to launch the instance with. | `string` | `null` | no |
+| <a name="input_use_ssh"></a> [use\_ssh](#input\_use\_ssh) | Whether to enable SSH. | `bool` | `false` | no |
+| <a name="input_use_dns"></a> [use\_dns](#input\_use\_dns) | Whether to create a DNS hostname for the application. | `bool` | `false` | no |
+| <a name="input_domain"></a> [domain](#input\_domain) | Domain name used to create the DNS hostname. Required only when `use_dns` is `true`. | `string` | `null` | no |
 
 ## Outputs
 
 | Name | Description |
 |------|-------------|
-| <a name="output_hostname"></a> [hostname](#output\_hostname) | The VPN hostname if enable DNS |
-| <a name="output_ip"></a> [ip](#output\_ip) | The VPN public ip |
-| <a name="output_password"></a> [password](#output\_password) | The VPN password |
-| <a name="output_port"></a> [port](#output\_port) | The VPN port |
+| <a name="output_hostname"></a> [hostname](#output\_hostname) | DNS hostname created for the application, if DNS is enabled. |
+| <a name="output_ip"></a> [ip](#output\_ip) | Public IP address of the application. |
+| <a name="output_port"></a> [port](#output\_port) | Port on which the application listens. |
+| <a name="output_cipher"></a> [cipher](#output\_cipher) | Encryption cipher used by the application. |
+| <a name="output_password"></a> [password](#output\_password) | Password used by the application. |
 
 ## Requirements
 

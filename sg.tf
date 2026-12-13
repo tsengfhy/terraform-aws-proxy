@@ -1,6 +1,6 @@
 resource "aws_security_group" "this" {
   name        = "${local.workspace}-sg-${var.name}"
-  description = "Security group for VPN"
+  description = "Security group for ${upper(var.name)}"
   vpc_id      = local.vpc_id
 }
 

@@ -6,7 +6,7 @@ data "aws_route53_zone" "selected" {
   lifecycle {
     precondition {
       condition     = var.domain != null
-      error_message = "The domain name can not be null if enable DNS"
+      error_message = "`domain` must not be null when `use_dns` is `true`."
     }
   }
 }

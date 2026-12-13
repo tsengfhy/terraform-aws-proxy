@@ -22,8 +22,8 @@ content: |-
   {{ .Footer }}
 
 sort:
-  enabled: true
-  by: required
+  enabled: false
+  by: name
 
 settings:
   hide-empty: true

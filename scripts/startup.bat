@@ -4,6 +4,6 @@ cd ..
 
 terraform apply --auto-approve
 
-ipconfig/flushdns
+sudo ipconfig /flushdns
 
 pause
